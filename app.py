@@ -122,9 +122,9 @@ with t5:
            "Top vendors: " + "; ".join(f"{r.vendor} ({r.spend:,.0f})" for r in v.head(5).itertuples()) + ". "
            "Status mix: " + "; ".join(f"{s}: {n}" for s, n in df['status'].value_counts().items()))
     fb = ("<b>Built-in summary:</b><br>"
-          + " · ".join(f"total spend {k['spend']:,.0f}", f"top vendor: {v.iloc[0]['vendor']} ({v.iloc[0]['spend']:,.0f})",
-                       f"top-5 concentration {v.head(5)['spend'].sum() / v['spend'].sum() * 100:.0f}%",
-                       f"fill rate {k['fill_rate']:.0f}%"))
+          + " · ".join((f"total spend {k['spend']:,.0f}", f"top vendor: {v.iloc[0]['vendor']} ({v.iloc[0]['spend']:,.0f})",
+                        f"top-5 concentration {v.head(5)['spend'].sum() / v['spend'].sum() * 100:.0f}%",
+                        f"fill rate {k['fill_rate']:.0f}%")))
     ai.ai_tab(ctx, fb, "proc")
 
 with t6:
